@@ -1,0 +1,95 @@
+{
+  "name": "Karts Updates",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "d2ef4784-d595-4057-8c94-cae1ab6c1b31",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "editarKart",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "224ee0af-9dcd-4fb8-b271-a0b6a9b67733",
+      "name": "Webhook",
+      "webhookId": "51e3036a-9c90-4356-a806-f0882857f2e1"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE karts.karts\nSET\n  numero_dorsal = $1,\n  modelo = $2,\n  categoria = $3,\n  horas_uso = $4,\n  estado = $5\nWHERE id = $6\nRETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [   $json.body.numero_dorsal,   $json.body.modelo,   $json.body.categoria,   $json.body.horas_uso,   $json.body.estado,   $json.body.id ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "93b7b53f-832b-4df6-ac61-cfc766a3421b",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "postgres": {
+          "id": "3njB4aJiEUF89ET5",
+          "name": "Postgres account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "066ec8ba-2c9d-4b5d-b3b6-eec175861044",
+  "meta": {
+    "instanceId": "bcf775e76cf59fdd2f2971fc3ea9708774fc56c7b8fa58e56a15c930f7676671"
+  },
+  "nodeGroups": [],
+  "id": "1SIDeQ84mKrRzQG4",
+  "tags": []
+}

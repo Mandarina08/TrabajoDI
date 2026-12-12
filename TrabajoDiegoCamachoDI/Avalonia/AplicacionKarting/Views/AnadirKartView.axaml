@@ -1,0 +1,238 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AplicacionKarting.ViewModels"
+             xmlns:icons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="950" d:DesignHeight="620"
+             x:Class="AplicacionKarting.Views.AnadirKartView"
+             x:DataType="vm:AnadirKartViewModel"
+             Background="#121418">
+
+    <UserControl.Styles>
+        <Style Selector="Border.Card">
+            <Setter Property="Background" Value="#1B1F26"/>
+            <Setter Property="BorderBrush" Value="#2A303C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="24"/>
+        </Style>
+
+        <Style Selector="TextBlock.Label">
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <Style Selector="TextBox, NumericUpDown, ComboBox">
+            <Setter Property="Background" Value="#121418"/>
+            <Setter Property="BorderBrush" Value="#2A303C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style Selector="Button.PrimaryBtn">
+            <Setter Property="Background" Value="#E10600"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="18,12"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.PrimaryBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#FF1E17"/>
+        </Style>
+
+        <Style Selector="Button.SecondaryBtn">
+            <Setter Property="Background" Value="#252A34"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style Selector="Button.UploadBtn">
+            <Setter Property="Background" Value="#121418"/>
+            <Setter Property="BorderBrush" Value="#3B4252"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.UploadBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#252A34"/>
+            <Setter Property="BorderBrush" Value="#E10600"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Padding="24">
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="880" ColumnDefinitions="1.35*,1*" ColumnSpacing="20">
+
+            <!-- COLUMNA IZQUIERDA: FORMULARIO DE DATOS DEL KART -->
+            <Border Grid.Column="0" Classes="Card">
+                <StackPanel Spacing="16">
+
+                    <!-- CABECERA -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="AÑADIR NUEVO KART"
+                                       FontSize="22"
+                                       FontWeight="Bold"
+                                       Foreground="White"/>
+                            <TextBlock Text="Registrar un vehículo en la flota del club"
+                                       FontSize="13"
+                                       Foreground="#94A3B8"/>
+                        </StackPanel>
+
+                        <Button Grid.Column="1"
+                                Classes="SecondaryBtn"
+                                Content="← Volver"
+                                Command="{Binding VolverCommand}"
+                                VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- CAMPO 1: NÚMERO DE DORSAL -->
+                    <StackPanel>
+                        <TextBlock Classes="Label" Text="Número de Dorsal *"/>
+                        <NumericUpDown Value="{Binding NumeroDorsal}"
+                                       Minimum="1"
+                                       Maximum="999"
+                                       Increment="1"
+                                       FormatString="0"/>
+                    </StackPanel>
+
+                    <!-- CAMPO 2: MODELO -->
+                    <StackPanel>
+                        <TextBlock Classes="Label" Text="Modelo *"/>
+                        <TextBox Text="{Binding Modelo}"
+                                 Watermark="Ej: Sodi RT8, CRG Centuri, Sodi LR5..."/>
+                    </StackPanel>
+
+                    <!-- CAMPO 3: CATEGORÍA -->
+                    <StackPanel>
+                        <TextBlock Classes="Label" Text="Categoría *"/>
+                        <ComboBox ItemsSource="{Binding Categorias}"
+                                  SelectedItem="{Binding CategoriaSeleccionada}"/>
+                    </StackPanel>
+
+                    <!-- CAMPO 4: HORAS DE USO -->
+                    <StackPanel>
+                        <TextBlock Classes="Label" Text="Horas de Uso Iniciales"/>
+                        <NumericUpDown Value="{Binding HorasUso}"
+                                       Minimum="0"
+                                       Maximum="10000"
+                                       Increment="0.5"
+                                       FormatString="0.00"/>
+                    </StackPanel>
+
+                    <!-- CAMPO 5: ESTADO -->
+                    <StackPanel>
+                        <TextBlock Classes="Label" Text="Estado *"/>
+                        <ComboBox ItemsSource="{Binding Estados}"
+                                  SelectedItem="{Binding EstadoSeleccionado}"/>
+                    </StackPanel>
+
+                    <!-- MENSAJE DE VALIDACIÓN / CONFIRMACIÓN -->
+                    <TextBlock Text="{Binding MensajeEstado}"
+                               Foreground="{Binding ColorMensaje}"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               IsVisible="{Binding TieneMensaje}"
+                               TextWrapping="Wrap"/>
+
+                    <!-- BOTONES DE ACCIÓN -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,6,0,0">
+                        <Button Grid.Column="0"
+                                Classes="SecondaryBtn"
+                                Content="Limpiar Formulario"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Command="{Binding LimpiarCommand}"/>
+
+                        <Button Grid.Column="1"
+                                Classes="PrimaryBtn"
+                                Content="Guardar Kart"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Command="{Binding GuardarKartCommand}"/>
+                    </Grid>
+
+                </StackPanel>
+            </Border>
+
+            <!-- COLUMNA DERECHA: TARJETA DE IMAGEN (OPCIONAL, SIN BD) -->
+            <Border Grid.Column="1" Classes="Card" VerticalAlignment="Top">
+                <StackPanel Spacing="14">
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Imagen"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="White"/>
+                        <TextBlock Text="Imagen principal del kart (opcional)"
+                                   FontSize="13"
+                                   Foreground="#94A3B8"/>
+                    </StackPanel>
+
+                    <!-- RECUADRO DE PREVISUALIZACIÓN -->
+                    <Border Background="#121418"
+                            BorderBrush="#2A303C"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Height="210"
+                            ClipToBounds="True">
+                        <Grid>
+                            <!-- Estado vacío ("Sin imagen") -->
+                            <StackPanel IsVisible="{Binding !MostrarImagen}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Spacing="6">
+                                <icons:MaterialIcon Kind="ImagePlus"
+                                                    Width="40"
+                                                    Height="40"
+                                                    Foreground="#64748B"
+                                                    HorizontalAlignment="Center"/>
+                                <TextBlock Text="Sin imagen"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           Foreground="#94A3B8"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="PNG, JPG o WEBP"
+                                           FontSize="12"
+                                           Foreground="#64748B"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+
+                            <!-- Vista previa cuando el usuario elige una foto -->
+                            <Image Source="{Binding Imagen}"
+                                   Stretch="UniformToFill"
+                                   IsVisible="{Binding MostrarImagen}"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- BOTÓN SELECCIONAR IMAGEN (abre el selector de archivos desde code-behind) -->
+                    <Button x:Name="BtnSeleccionarImagen"
+                            Classes="UploadBtn"
+                            Command="{Binding SeleccionarImagenCommand}"
+                            >
+                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                            <icons:MaterialIcon Kind="Upload" Width="18" Height="18" Foreground="White"/>
+                            <TextBlock Text="Seleccionar imagen" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </ScrollViewer>
+</UserControl>

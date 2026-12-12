@@ -1,0 +1,129 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AplicacionKarting.ViewModels"
+             xmlns:icons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="460" d:DesignHeight="340"
+             x:Class="AplicacionKarting.Views.Dialogs.EliminarKartDialog"
+             x:DataType="vm:EliminarKartViewModel"
+             Background="Transparent">
+
+    <UserControl.Styles>
+        <Style Selector="Button.DangerBtn">
+            <Setter Property="Background" Value="#E10600"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="18,12"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.DangerBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#FF1E17"/>
+        </Style>
+
+        <Style Selector="Button.SecondaryBtn">
+            <Setter Property="Background" Value="#252A34"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Border Background="#1B1F26"
+            BorderBrush="#2A303C"
+            BorderThickness="1"
+            CornerRadius="12"
+            Padding="24"
+            Width="430">
+        <StackPanel Spacing="18">
+
+            <!-- ICONO Y PREGUNTA DE CONFIRMACIÓN -->
+            <StackPanel Spacing="10" HorizontalAlignment="Center">
+                <Border Background="#3B1518"
+                        CornerRadius="50"
+                        Width="54"
+                        Height="54"
+                        HorizontalAlignment="Center">
+                    <icons:MaterialIcon Kind="AlertOutline"
+                                        Width="28"
+                                        Height="28"
+                                        Foreground="#EF4444"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                </Border>
+
+                <TextBlock Text="¿Estás seguro de eliminar el kart?"
+                           FontSize="19"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"/>
+
+                <TextBlock Text="Esta acción no se puede deshacer."
+                           FontSize="13"
+                           Foreground="#94A3B8"
+                           TextAlignment="Center"/>
+            </StackPanel>
+
+            <!-- RESUMEN DEL KART SELECCIONADO -->
+            <Border Background="#121418"
+                    BorderBrush="#2A303C"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="14">
+                <StackPanel Spacing="4">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{Binding KartSeleccionado.NumeroDorsal, StringFormat='Dorsal #{0}'}"
+                                   FontSize="15"
+                                   FontWeight="Bold"
+                                   Foreground="#E10600"/>
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding KartSeleccionado.Id, StringFormat='ID #{0}'}"
+                                   FontSize="12"
+                                   Foreground="#64748B"/>
+                    </Grid>
+
+                    <TextBlock Text="{Binding KartSeleccionado.Modelo}"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               Foreground="White"/>
+
+                    <TextBlock FontSize="12" Foreground="#94A3B8">
+                        <Run Text="{Binding KartSeleccionado.Categoria}"/>
+                        <Run Text=" • "/>
+                        <Run Text="{Binding KartSeleccionado.Estado}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- MENSAJE DE ERROR SI FALLA LA ELIMINACIÓN -->
+            <TextBlock Text="{Binding MensajeError}"
+                       Foreground="#EF4444"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       IsVisible="{Binding TieneError}"
+                       TextWrapping="Wrap"/>
+
+            <!-- BOTONES DE ACCIÓN -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0"
+                        Classes="SecondaryBtn"
+                        Content="Cancelar"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding CancelarCommand}"/>
+
+                <Button Grid.Column="1"
+                        Classes="DangerBtn"
+                        Content="Eliminar Kart"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding ConfirmarEliminarKartCommand}"/>
+            </Grid>
+
+        </StackPanel>
+    </Border>
+</UserControl>

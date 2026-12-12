@@ -1,0 +1,225 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AplicacionKarting.ViewModels"
+             xmlns:viewModels="clr-namespace:AplicacionKarting.ViewModels"
+             x:Class="AplicacionKarting.Views.InicioView"
+             x:DataType="vm:InicioViewModel"
+             Background="#121418">
+
+    <UserControl.Styles>
+        <Style Selector="Border.Card">
+            <Setter Property="Background" Value="#1B1F26"/>
+            <Setter Property="BorderBrush" Value="#2A303C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+
+        <Style Selector="Button.PrimaryBtn">
+            <Setter Property="Background" Value="#E10600"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.PrimaryBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#FF1E17"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Padding="24">
+        <StackPanel Spacing="22">
+
+            <!-- CABECERA -->
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Spacing="4">
+                    <TextBlock Text="INICIO — KARTING CLUB"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+                    <TextBlock Text="{Binding FechaActualTexto}"
+                               FontSize="14"
+                               Foreground="#94A3B8"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Button Classes="PrimaryBtn"
+                            Content="Gestion"
+                            Command="{Binding NavegarCommand}"
+                            CommandParameter="Gestion"/>
+                            
+                </StackPanel>
+            </Grid>
+
+            <!-- FILA DE 4 TARJETAS KPI -->
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="16">
+
+                <Border Grid.Column="0" Classes="Card">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="KARTS DISPONIBLES" FontSize="12" FontWeight="SemiBold" Foreground="#94A3B8"/>
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Bottom">
+                            <TextBlock Text="{Binding KartsDisponibles}" FontSize="30" FontWeight="Bold" Foreground="#22C55E"/>
+                            <TextBlock Text="\" Foreground="Black" Margin="0,2,2,0" FontWeight="Bold"></TextBlock>
+                            <TextBlock Text="{Binding TotalKartsTexto}" FontSize="15" Foreground="#64748B" Margin="0,0,0,5"/>
+                        </StackPanel>
+                        <TextBlock Text="Listos para salir a pista" FontSize="12" Foreground="#64748B"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Classes="Card">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="SESIONES HOY" FontSize="12" FontWeight="SemiBold" Foreground="#94A3B8"/>
+                        <TextBlock Text="{Binding SesionesHoyCount}" FontSize="30" FontWeight="Bold" Foreground="#38BDF8"/>
+                        <TextBlock Text="{Binding PilotosHoyTexto}" FontSize="12" Foreground="#64748B"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Classes="Card">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="RÉCORD DEL CIRCUITO" FontSize="12" FontWeight="SemiBold" Foreground="#94A3B8"/>
+                        <TextBlock Text="{Binding RecordVueltaTexto}" FontSize="30" FontWeight="Bold" Foreground="#FACC15"/>
+                        <TextBlock Text="{Binding RecordPilotoTexto}" FontSize="12" Foreground="#64748B"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="3" Classes="Card">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="AVERÍAS / TALLER" FontSize="12" FontWeight="SemiBold" Foreground="#94A3B8"/>
+                        <TextBlock Text="{Binding MantenimientosPendientes}" FontSize="30" FontWeight="Bold" Foreground="#F97316"/>
+                        <TextBlock Text="Incidencias sin resolver" FontSize="12" Foreground="#64748B"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- SECCIÓN CENTRAL: TABLAS (PILOTOS Y KARTS) + ALERTAS DE TALLER -->
+            <Grid ColumnDefinitions="2*,1*" ColumnSpacing="16">
+
+                <!-- COLUMNA IZQUIERDA: GRID DE PILOTOS + GRID DE KARTS -->
+                <StackPanel Grid.Column="0" Spacing="16">
+
+                    <!-- GRID PILOTOS -->
+                    <Border Classes="Card">
+                        <StackPanel Spacing="14">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Pilotos"
+                                           FontSize="20"
+                                           FontWeight="SemiBold"
+                                           Foreground="White"/>
+                                <TextBlock Grid.Column="1"
+                                           Text="Hoy"
+                                           Foreground="#E10600"
+                                           FontWeight="Bold"
+                                           FontSize="13"/>
+                            </Grid>
+
+                            <DataGrid ItemsSource="{Binding Pilotos}"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      CanUserResizeColumns="True"
+                                      GridLinesVisibility="Horizontal"
+                                      HeadersVisibility="Column"
+                                      Height="220"
+                                      Background="#161920"
+                                      Foreground="White">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*"/>
+                                    <DataGridTextColumn Header="Apellidos" Binding="{Binding Apellidos}" Width="*"/>
+                                    <DataGridTextColumn Header="Apodo" Binding="{Binding Apodo}" Width="*"/>
+                                    <DataGridTextColumn Header="Teléfono" Binding="{Binding Telefono}" Width="*"/>
+                                    <DataGridTextColumn Header="Nivel" Binding="{Binding Nivel}" Width="*"/>
+                                    <DataGridTextColumn Header="Activo" Binding="{Binding Activo}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- GRID KARTS -->
+                    <Border Classes="Card">
+                        <StackPanel Spacing="14">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Karts"
+                                           FontSize="20"
+                                           FontWeight="SemiBold"
+                                           Foreground="White"/>
+                                <TextBlock Grid.Column="1"
+                                           Text="Flota"
+                                           Foreground="#38BDF8"
+                                           FontWeight="Bold"
+                                           FontSize="13"/>
+                            </Grid>
+
+                            <DataGrid ItemsSource="{Binding Karts}"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      CanUserResizeColumns="True"
+                                      GridLinesVisibility="Horizontal"
+                                      HeadersVisibility="Column"
+                                      Height="220"
+                                      Background="#161920"
+                                      Foreground="White">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Dorsal" Binding="{Binding NumeroDorsal}" Width="*"/>
+                                    <DataGridTextColumn Header="Modelo" Binding="{Binding Modelo}" Width="*"/>
+                                    <DataGridTextColumn Header="Categoría" Binding="{Binding Categoria}" Width="*"/>
+                                    <DataGridTextColumn Header="Horas Uso" Binding="{Binding HorasUso}" Width="*"/>
+                                    <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+
+                <!-- COLUMNA DERECHA: ALERTAS DE MANTENIMIENTO -->
+                <Border Grid.Column="1" Classes="Card">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Alertas de Mantenimiento"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"/>
+
+                        <ItemsControl ItemsSource="{Binding Mantenimientos}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#232833"
+                                            CornerRadius="8"
+                                            Padding="12"
+                                            Margin="0,0,0,10">
+                                        <StackPanel Spacing="4">
+                                            <Grid ColumnDefinitions="Auto,Auto,Auto">
+                                                <TextBlock 
+                                                    Text="Id Kart:"
+                                                    FontWeight="Bold"
+                                                    Foreground="White"
+                                                           /> 
+                                                <TextBlock Grid.Column="1" Text="{Binding KartId}"
+                                                           FontWeight="Bold"
+                                                           TextAlignment="Left"
+                                                           Foreground="White"/>
+                                                <Border Grid.Column="2"
+                                                        Background="#7C2D12"
+                                                        Margin="20,0,0,0"
+                                                        CornerRadius="4"
+                                                        Padding="6,2">
+                                                    <TextBlock Text="{Binding Tipo}"
+                                                               FontSize="11"
+                                                               Foreground="#FDBA74"/>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Text="{Binding Descripcion}"
+                                                       FontSize="12"
+                                                       Foreground="#94A3B8"
+                                                       TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

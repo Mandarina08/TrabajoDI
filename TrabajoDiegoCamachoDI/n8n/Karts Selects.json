@@ -1,0 +1,445 @@
+{
+  "name": "Karts Selects",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "pilotos",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -208,
+        -112
+      ],
+      "id": "0ab86fe9-aae4-4998-8586-8fef6368711b",
+      "name": "Webhook2",
+      "webhookId": "86fc658a-2e13-4b98-9cff-7b561efbb5a5"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "value": "karts",
+          "mode": "list",
+          "cachedResultName": "karts"
+        },
+        "table": {
+          "__rl": true,
+          "value": "pilotos",
+          "mode": "list",
+          "cachedResultName": "pilotos"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        16,
+        -112
+      ],
+      "id": "18f7d42b-2ddb-4915-8272-66551233b7a4",
+      "name": "Select rows from a table1",
+      "credentials": {
+        "postgres": {
+          "id": "3njB4aJiEUF89ET5",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        240,
+        -112
+      ],
+      "id": "538671c7-8f38-4390-9107-ccbe44aa6a49",
+      "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "path": "karts",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -208,
+        48
+      ],
+      "id": "3d1993da-16ab-49fe-af9d-8c1dc10d3cae",
+      "name": "Webhook",
+      "webhookId": "86fc658a-2e13-4b98-9cff-7b561efbb5a5"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "value": "karts",
+          "mode": "list",
+          "cachedResultName": "karts"
+        },
+        "table": {
+          "__rl": true,
+          "value": "karts",
+          "mode": "list",
+          "cachedResultName": "karts"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        16,
+        48
+      ],
+      "id": "32ba402a-a614-4cde-b8a7-dcf5f3cf5406",
+      "name": "Select rows from a table",
+      "credentials": {
+        "postgres": {
+          "id": "3njB4aJiEUF89ET5",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        240,
+        48
+      ],
+      "id": "dec63f9c-3cf2-415d-a04a-85bbd27ca1b4",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "path": "sesiones",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -208,
+        208
+      ],
+      "id": "6841d69d-5dcf-4641-b564-bff7daf3395c",
+      "name": "Webhook3",
+      "webhookId": "86fc658a-2e13-4b98-9cff-7b561efbb5a5"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "value": "karts",
+          "mode": "list",
+          "cachedResultName": "karts"
+        },
+        "table": {
+          "__rl": true,
+          "value": "sesiones",
+          "mode": "list",
+          "cachedResultName": "sesiones"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        16,
+        208
+      ],
+      "id": "dd62f648-fec6-4253-9244-6c54518bbe17",
+      "name": "Select rows from a table2",
+      "credentials": {
+        "postgres": {
+          "id": "3njB4aJiEUF89ET5",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        240,
+        208
+      ],
+      "id": "b08dc1e5-5005-4457-a673-64c7849d163c",
+      "name": "Respond to Webhook3"
+    },
+    {
+      "parameters": {
+        "path": "participaciones",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -208,
+        368
+      ],
+      "id": "a712d4ea-bc31-464c-a027-19ec68a4d09a",
+      "name": "Webhook4",
+      "webhookId": "86fc658a-2e13-4b98-9cff-7b561efbb5a5"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "value": "karts",
+          "mode": "list",
+          "cachedResultName": "karts"
+        },
+        "table": {
+          "__rl": true,
+          "value": "participaciones",
+          "mode": "list",
+          "cachedResultName": "participaciones"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        16,
+        368
+      ],
+      "id": "14c8168b-d7e6-4360-b285-8d3b6f6d6c10",
+      "name": "Select rows from a table3",
+      "credentials": {
+        "postgres": {
+          "id": "3njB4aJiEUF89ET5",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        240,
+        368
+      ],
+      "id": "4ccd45d9-b3f3-4030-b1cf-a0f6c0a37ba7",
+      "name": "Respond to Webhook4"
+    },
+    {
+      "parameters": {
+        "path": "mantenimientos",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -208,
+        528
+      ],
+      "id": "b536fcb1-5529-4d81-a2b7-3a2291ec9867",
+      "name": "Webhook5",
+      "webhookId": "86fc658a-2e13-4b98-9cff-7b561efbb5a5"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "value": "karts",
+          "mode": "list",
+          "cachedResultName": "karts"
+        },
+        "table": {
+          "__rl": true,
+          "value": "mantenimientos",
+          "mode": "list",
+          "cachedResultName": "mantenimientos"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        16,
+        528
+      ],
+      "id": "fc9e8c26-3638-4283-9e69-e16a0cf9396a",
+      "name": "Select rows from a table4",
+      "credentials": {
+        "postgres": {
+          "id": "3njB4aJiEUF89ET5",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        240,
+        528
+      ],
+      "id": "76ad82bf-00c9-458b-8163-cc822fc1b094",
+      "name": "Respond to Webhook5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook2": {
+      "main": [
+        [
+          {
+            "node": "Select rows from a table1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select rows from a table1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Select rows from a table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select rows from a table": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook3": {
+      "main": [
+        [
+          {
+            "node": "Select rows from a table2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select rows from a table2": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook4": {
+      "main": [
+        [
+          {
+            "node": "Select rows from a table3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select rows from a table3": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook5": {
+      "main": [
+        [
+          {
+            "node": "Select rows from a table4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select rows from a table4": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0079a997-d85b-4698-933b-15068858f5d6",
+  "meta": {
+    "instanceId": "bcf775e76cf59fdd2f2971fc3ea9708774fc56c7b8fa58e56a15c930f7676671"
+  },
+  "nodeGroups": [],
+  "id": "UEFdxtmabki8NJV4",
+  "tags": []
+}

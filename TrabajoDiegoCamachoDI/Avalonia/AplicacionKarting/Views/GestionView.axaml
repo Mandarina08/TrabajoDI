@@ -1,0 +1,90 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AplicacionKarting.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AplicacionKarting.Views.GestionView"
+             x:DataType="vm:GestionViewModel"
+             Background="#121418">
+
+    <UserControl.Styles>
+        <Style Selector="Button.MenuBtn">
+            <Setter Property="Background" Value="#1B1F26"/>
+            <Setter Property="BorderBrush" Value="#2A303C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="20,16"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style Selector="Button.MenuBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#252A34"/>
+            <Setter Property="BorderBrush" Value="#E10600"/>
+        </Style>
+
+        <Style Selector="Button.BackBtn">
+            <Setter Property="Background" Value="Red"/>
+            <Setter Property="BorderBrush" Value="#E10600"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="20,14"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
+        </Style>
+
+        <Style Selector="Button.BackBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#E10600"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="360">
+        <StackPanel Spacing="14">
+
+            <TextBlock Text="GESTIÓN"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,10"/>
+
+            <Button Classes="MenuBtn"
+                    Content="Añadir Kart"
+                    Command="{Binding NavegarCommand}"
+                    CommandParameter="Anadir"/>
+
+            <Button Classes="MenuBtn"
+                    Content="Modificar Kart"
+                    Command="{Binding NavegarCommand}"
+                    CommandParameter="Modificar"/>
+
+            <Button Classes="MenuBtn"
+                    Content="Eliminar Kart"
+                    Command="{Binding NavegarCommand}"
+                    CommandParameter="EliminarKart"/>
+
+            <Button Classes="MenuBtn"
+                    Content="Búsqueda de Kart"
+                    Command="{Binding NavegarCommand}"
+                    CommandParameter="BusquedaKart"/>
+
+            <Button Classes="BackBtn"
+                    Content="← Volver"
+                    Command="{Binding NavegarCommand}"
+                    
+                    CommandParameter="Inicio"/>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

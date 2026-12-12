@@ -1,0 +1,241 @@
+{
+  "name": "Imagenes Kart",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "imagenesKart",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -176,
+        -48
+      ],
+      "id": "d6a7d73f-e0ab-4bcf-8bc5-c81343a0f673",
+      "name": "Webhook2",
+      "webhookId": "0485c204-6f34-4287-9980-d636075dbd1d"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "folder",
+        "path": "{{ '/karts/' + $json.query.uidproducto }}"
+      },
+      "type": "n8n-nodes-base.dropbox",
+      "typeVersion": 1,
+      "position": [
+        48,
+        32
+      ],
+      "id": "82e28346-69ca-49bb-94d1-fb6b8b61bf62",
+      "name": "Create a folder",
+      "credentials": {
+        "dropboxOAuth2Api": {
+          "id": "rpz2EUHcocmQB6fJ",
+          "name": "Dropbox account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        272,
+        -32
+      ],
+      "id": "56162755-b96a-4ee4-98fc-483222a9c5b5",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "path": "={{ '/karts/' + $json.query.uidproducto + '/' + $binary.imagen.fileName }}",
+        "binaryData": true,
+        "binaryPropertyName": "imagen"
+      },
+      "type": "n8n-nodes-base.dropbox",
+      "typeVersion": 1,
+      "position": [
+        544,
+        -32
+      ],
+      "id": "843d7a02-cc71-4302-8151-218350eb4b46",
+      "name": "Upload a file1",
+      "credentials": {
+        "dropboxOAuth2Api": {
+          "id": "rpz2EUHcocmQB6fJ",
+          "name": "Dropbox account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "obtenerImagenKart",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -176,
+        -192
+      ],
+      "id": "93ffe56f-bb0e-41c7-bf01-644610d2fe27",
+      "name": "Webhook",
+      "webhookId": "1b7b31ce-3cd6-4823-8c15-cae8bb5ff743"
+    },
+    {
+      "parameters": {
+        "respondWith": "binary",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        496,
+        -192
+      ],
+      "id": "224efbf7-af24-4c73-b265-30b9250e24cb",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "download",
+        "path": "=={{ $json.path_lower }}"
+      },
+      "type": "n8n-nodes-base.dropbox",
+      "typeVersion": 1,
+      "position": [
+        272,
+        -192
+      ],
+      "id": "e6bc0466-9d02-403b-9072-72a3fc3f3bd0",
+      "name": "Download a file",
+      "credentials": {
+        "dropboxOAuth2Api": {
+          "id": "rpz2EUHcocmQB6fJ",
+          "name": "Dropbox account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "folder",
+        "operation": "list",
+        "path": "=={{'/karts/' + $json.query.idKart + '/' }}",
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.dropbox",
+      "typeVersion": 1,
+      "position": [
+        48,
+        -192
+      ],
+      "id": "db0efc03-c1c3-4da8-a32a-8d9256049886",
+      "name": "List a folder",
+      "credentials": {
+        "dropboxOAuth2Api": {
+          "id": "rpz2EUHcocmQB6fJ",
+          "name": "Dropbox account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook2": {
+      "main": [
+        [
+          {
+            "node": "Create a folder",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a folder": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Upload a file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "List a folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download a file": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List a folder": {
+      "main": [
+        [
+          {
+            "node": "Download a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4c48b086-f71a-4784-8496-9ea0546e982c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bcf775e76cf59fdd2f2971fc3ea9708774fc56c7b8fa58e56a15c930f7676671"
+  },
+  "nodeGroups": [],
+  "id": "dVTKSXMflDKNDj3O",
+  "tags": []
+}

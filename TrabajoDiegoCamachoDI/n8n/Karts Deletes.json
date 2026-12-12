@@ -1,0 +1,96 @@
+{
+  "name": "Karts Deletes",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "eliminarKart",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -208,
+        -32
+      ],
+      "id": "923f7ba5-c984-4fc6-9243-bc371c48ac4f",
+      "name": "Webhook",
+      "webhookId": "1a5d2d97-1f91-4571-b14b-ffc00e8e74ad"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "DELETE FROM karts.karts\nWHERE id = $1\nRETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [ $json.body ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        16,
+        -32
+      ],
+      "id": "eeb19aad-0757-4459-ab9b-0d8edeb31e50",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "postgres": {
+          "id": "3njB4aJiEUF89ET5",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        240,
+        -32
+      ],
+      "id": "0f26d604-2acc-4cce-8576-ef8a909c4ac6",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4d204505-af7e-4153-9d3c-d049c08cc546",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bcf775e76cf59fdd2f2971fc3ea9708774fc56c7b8fa58e56a15c930f7676671"
+  },
+  "nodeGroups": [],
+  "id": "KQlmimfaG2j9gmb2",
+  "tags": []
+}

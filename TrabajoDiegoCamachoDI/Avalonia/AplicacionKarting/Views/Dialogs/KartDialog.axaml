@@ -1,0 +1,141 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AplicacionKarting.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="480" d:DesignHeight="540"
+             x:Class="AplicacionKarting.Views.Dialogs.KartDialog"
+             x:DataType="vm:ModificarKartViewModel"
+             Background="Transparent">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.Label">
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <Style Selector="TextBox, NumericUpDown, ComboBox">
+            <Setter Property="Background" Value="#121418"/>
+            <Setter Property="BorderBrush" Value="#2A303C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style Selector="Button.PrimaryBtn">
+            <Setter Property="Background" Value="#E10600"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="18,12"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.PrimaryBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#FF1E17"/>
+        </Style>
+
+        <Style Selector="Button.SecondaryBtn">
+            <Setter Property="Background" Value="#252A34"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Border Background="#1B1F26"
+            BorderBrush="#2A303C"
+            BorderThickness="1"
+            CornerRadius="12"
+            Padding="24"
+            Width="460">
+        <StackPanel Spacing="16">
+
+            <!-- CABECERA -->
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock Text="EDITAR KART"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+                    <TextBlock Text="{Binding KartSeleccionado.Id}"
+                               FontSize="13"
+                               Foreground="#94A3B8"/>
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="✕"
+                        Background="Transparent"
+                        Foreground="#94A3B8"
+                        FontSize="16"
+                        Command="{Binding CerrarDialogCommand}"
+                        Cursor="Hand"/>
+            </Grid>
+
+            <!-- NÚMERO DE DORSAL -->
+            <StackPanel>
+                <TextBlock Classes="Label" Text="Número de Dorsal *"/>
+                <NumericUpDown Value="{Binding KartSeleccionado.NumeroDorsal}"
+                               Minimum="1"
+                               Maximum="999"
+                               Increment="1"
+                               FormatString="0"/>
+            </StackPanel>
+
+            <!-- MODELO -->
+            <StackPanel>
+                <TextBlock Classes="Label" Text="Modelo *"/>
+                <TextBox Text="{Binding KartSeleccionado.Modelo}"
+                         Watermark="Ej: Sodi RT8, CRG Centuri..."/>
+            </StackPanel>
+
+            <!-- CATEGORÍA -->
+            <StackPanel>
+                <TextBlock Classes="Label" Text="Categoría *"/>
+                <ComboBox ItemsSource="{Binding Categorias}"
+                          SelectedItem="{Binding KartSeleccionado.Categoria}"/>
+            </StackPanel>
+
+            <!-- HORAS DE USO -->
+            <StackPanel>
+                <TextBlock Classes="Label" Text="Horas de Uso"/>
+                <NumericUpDown Value="{Binding KartSeleccionado.HorasUso}"
+                               Minimum="0"
+                               Maximum="10000"
+                               Increment="0.5"
+                               FormatString="0.00"/>
+            </StackPanel>
+
+            <!-- ESTADO -->
+            <StackPanel>
+                <TextBlock Classes="Label" Text="Estado *"/>
+                <ComboBox ItemsSource="{Binding Estados}"
+                          SelectedItem="{Binding KartSeleccionado.Estado}"/>
+            </StackPanel>
+            
+
+            <!-- BOTONES DE ACCIÓN -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,6,0,0">
+                <Button Grid.Column="0"
+                        Classes="SecondaryBtn"
+                        Content="Cancelar"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding CerrarDialogCommand}"/>
+
+                <Button Grid.Column="1"
+                        Classes="PrimaryBtn"
+                        Content="Guardar Cambios"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding EditarKartCommand }"/>
+            </Grid>
+
+        </StackPanel>
+    </Border>
+</UserControl>
